@@ -1,0 +1,7 @@
+$ python3 scripts/run_runtime_probes.py --self-test --out ops/mission/evidence/runtime
+exit 0
+--- stdout ---
+[PASS] 1 journey(s) x3 runs -> ops/mission/evidence/runtime/runtime-lanes.json
+   - selftest: [True, True, True]
+
+--- stderr ---

@@ -1,0 +1,26 @@
+{
+  "journey": {
+    "id": "selftest",
+    "url": "file:///home/claude/archipelago/ops/mission/evidence/runtime/selftest.html",
+    "steps": [
+      {
+        "action": "goto"
+      },
+      {
+        "action": "expect_visible",
+        "selector": "#title"
+      },
+      {
+        "action": "click",
+        "selector": "#go"
+      },
+      {
+        "action": "expect_text",
+        "selector": "#msg",
+        "text": "crossed"
+      }
+    ]
+  },
+  "passed": true,
+  "consoleErrors": []
+}

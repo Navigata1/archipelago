@@ -1,0 +1,10 @@
+$ python3 scripts/test_lane_caps.py
+exit 0
+--- stdout ---
+[PASS] ui without runtime caps at <=4
+[PASS] full-lane ui reaches 5
+[PASS] unverified caps at <=3
+[PASS] falsified -> band 1
+[PASS] open finding caps at <=3
+
+--- stderr ---

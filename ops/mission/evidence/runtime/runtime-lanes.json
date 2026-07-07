@@ -1,0 +1,73 @@
+{
+  "generatedAt": "2026-07-07T20:36:02Z",
+  "environment": "chromium",
+  "runsPerJourney": 3,
+  "journeys": [
+    {
+      "id": "selftest",
+      "outcomes": [
+        true,
+        true,
+        true
+      ],
+      "stable_pass": true
+    }
+  ],
+  "lanes": {
+    "runtime-journey": {
+      "artifacts": [
+        {
+          "id": "selftest-journey",
+          "path": "ops/mission/evidence/runtime/selftest-journey.json",
+          "sha256": "1c349868f4bf6e6be3e812281d79558c50aae08b99ebc66f465c024ff710dbdb",
+          "kind": "journey-json"
+        }
+      ],
+      "findings": []
+    },
+    "visual": {
+      "artifacts": [
+        {
+          "id": "selftest-r1-s0",
+          "path": "ops/mission/evidence/runtime/selftest-r1-s0.png",
+          "sha256": "b453f97805262ae08c2d45ca4a0b6d293b2470e2cd04e846d293fb422f48c856",
+          "kind": "screenshot"
+        },
+        {
+          "id": "selftest-r1-s1",
+          "path": "ops/mission/evidence/runtime/selftest-r1-s1.png",
+          "sha256": "b453f97805262ae08c2d45ca4a0b6d293b2470e2cd04e846d293fb422f48c856",
+          "kind": "screenshot"
+        },
+        {
+          "id": "selftest-r1-s2",
+          "path": "ops/mission/evidence/runtime/selftest-r1-s2.png",
+          "sha256": "baac10e75cbf3be8880a2ad1d02582a6d7faa84cba021a8635e7f86f8ad950df",
+          "kind": "screenshot"
+        },
+        {
+          "id": "selftest-r1-s3",
+          "path": "ops/mission/evidence/runtime/selftest-r1-s3.png",
+          "sha256": "baac10e75cbf3be8880a2ad1d02582a6d7faa84cba021a8635e7f86f8ad950df",
+          "kind": "screenshot"
+        }
+      ],
+      "findings": []
+    },
+    "recording": {
+      "artifacts": [
+        {
+          "id": "selftest-trace",
+          "path": "ops/mission/evidence/runtime/selftest-r1-trace.zip",
+          "sha256": "f273ac089a59d077ed8407d35fd70bbf4ceb5be8bb5eef6c13aabb656ef41162",
+          "kind": "trace-zip"
+        }
+      ],
+      "findings": []
+    },
+    "resilience": {
+      "artifacts": [],
+      "findings": []
+    }
+  }
+}

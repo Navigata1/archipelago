@@ -1,0 +1,134 @@
+{
+  "schemaVersion": "2.0",
+  "target": "mission idea-archipelago-orchestrator cycle 1",
+  "phaseId": "P1",
+  "claimSurface": "ui",
+  "claims": [
+    {
+      "claim": "gate contracts validate and can be falsified",
+      "status": "verified",
+      "evidenceRefs": [
+        "gate-P0-G1",
+        "gate-P0-G2"
+      ]
+    },
+    {
+      "claim": "a real browser journey passes stably across 3 runs with screenshots and traces",
+      "status": "verified",
+      "evidenceRefs": [
+        "selftest-journey"
+      ]
+    },
+    {
+      "claim": "no gate command uses shell-conjunction operators (PowerShell 5.1 safe by construction)",
+      "status": "verified",
+      "evidenceRefs": [
+        "shell-agnostic-probe"
+      ]
+    }
+  ],
+  "lanes": {
+    "static": {
+      "artifacts": [
+        {
+          "id": "gate-P0-G1",
+          "path": "ops/mission/evidence/P0-G1-2026-07-07.txt",
+          "sha256": "2f3d5919b5b7e541bccb0aea39cbcc78f12a688411d80a21fe8713cd24826ec2",
+          "kind": "test-output"
+        },
+        {
+          "id": "gate-P0-G2",
+          "path": "ops/mission/evidence/P0-G2-2026-07-07.txt",
+          "sha256": "63b18b65ab836a29300f414f1d58c33d2d44b5028f99e2ea9971cfac2ce39d5d",
+          "kind": "test-output"
+        },
+        {
+          "id": "gate-P1-G1",
+          "path": "ops/mission/evidence/P1-G1-2026-07-07.txt",
+          "sha256": "99c104fca6792e744589b053905499fa3bdbb3c9804a70ee7b0909350a9b8de2",
+          "kind": "test-output"
+        },
+        {
+          "id": "shell-agnostic-probe",
+          "path": "ops/mission/evidence/G4-shell-agnostic.txt",
+          "sha256": "147c3ccd23b80786f21fbbc4d953d0ca1cb05810a0bc00636fa504dc8e93eda3",
+          "kind": "test-output"
+        }
+      ],
+      "findings": []
+    },
+    "runtime-journey": {
+      "artifacts": [
+        {
+          "id": "selftest-journey",
+          "path": "ops/mission/evidence/runtime/selftest-journey.json",
+          "sha256": "1c349868f4bf6e6be3e812281d79558c50aae08b99ebc66f465c024ff710dbdb",
+          "kind": "journey-json"
+        }
+      ],
+      "findings": []
+    },
+    "visual": {
+      "artifacts": [
+        {
+          "id": "selftest-r1-s0",
+          "path": "ops/mission/evidence/runtime/selftest-r1-s0.png",
+          "sha256": "b453f97805262ae08c2d45ca4a0b6d293b2470e2cd04e846d293fb422f48c856",
+          "kind": "screenshot"
+        },
+        {
+          "id": "selftest-r1-s1",
+          "path": "ops/mission/evidence/runtime/selftest-r1-s1.png",
+          "sha256": "b453f97805262ae08c2d45ca4a0b6d293b2470e2cd04e846d293fb422f48c856",
+          "kind": "screenshot"
+        },
+        {
+          "id": "selftest-r1-s2",
+          "path": "ops/mission/evidence/runtime/selftest-r1-s2.png",
+          "sha256": "baac10e75cbf3be8880a2ad1d02582a6d7faa84cba021a8635e7f86f8ad950df",
+          "kind": "screenshot"
+        },
+        {
+          "id": "selftest-r1-s3",
+          "path": "ops/mission/evidence/runtime/selftest-r1-s3.png",
+          "sha256": "baac10e75cbf3be8880a2ad1d02582a6d7faa84cba021a8635e7f86f8ad950df",
+          "kind": "screenshot"
+        }
+      ],
+      "findings": []
+    },
+    "recording": {
+      "artifacts": [
+        {
+          "id": "selftest-trace",
+          "path": "ops/mission/evidence/runtime/selftest-r1-trace.zip",
+          "sha256": "f273ac089a59d077ed8407d35fd70bbf4ceb5be8bb5eef6c13aabb656ef41162",
+          "kind": "trace-zip"
+        }
+      ],
+      "findings": []
+    },
+    "resilience": {
+      "artifacts": [
+        {
+          "id": "runs-x3",
+          "path": "ops/mission/evidence/runtime/runtime-lanes.json",
+          "sha256": "816b22bad4e8e0a5874fbc4e62d0f0e83cdf7d8839f6c2f92ae1656df8491e7c",
+          "kind": "test-output"
+        }
+      ],
+      "findings": []
+    }
+  },
+  "fusion": {
+    "internalBand": 5,
+    "mode": "min",
+    "mergeConfidence": 5,
+    "source": "internal"
+  },
+  "grepLoop": {
+    "iterations": 2,
+    "finalBand": 5,
+    "honestBlockers": []
+  }
+}

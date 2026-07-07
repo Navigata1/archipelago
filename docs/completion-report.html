@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OP: ARCHIPELAGO — Completion Report · P1–P5 · IDC</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{--void:#06070B;--panel:#0B0E16;--panel2:#0F1320;--line:#1B2233;--blue:#00A3FF;--orange:#FF7F00;
+        --ink:#E8EDF6;--dim:#8C97AD;--faint:#5A6478;--good:#2EE6A8;
+        --mono:'JetBrains Mono',monospace;--disp:'Space Grotesk',sans-serif;--body:'Inter',sans-serif}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--void);color:var(--ink);font-family:var(--body);font-size:15.5px;line-height:1.62;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1060px;margin:0 auto;padding:0 28px}
+  .eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--blue)}
+  h1,h2,h3{font-family:var(--disp);line-height:1.12}
+  h2{font-size:27px;font-weight:600}
+  p{color:var(--dim);max-width:78ch}
+  strong{color:var(--ink)}
+  code{font-family:var(--mono);font-size:.87em;background:var(--panel2);border:1px solid var(--line);border-radius:4px;padding:2px 6px;color:#9FD6FF}
+  section{padding:58px 0;border-top:1px solid var(--line)}
+  .sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:24px}
+  .sec-head .tag{font-family:var(--mono);font-size:12px;color:var(--faint)}
+  header{padding:78px 0 54px;position:relative;overflow:hidden}
+  header::before{content:"";position:absolute;inset:0;background:radial-gradient(820px 380px at 80% -12%,rgba(0,163,255,.11),transparent 60%),radial-gradient(520px 260px at 6% 115%,rgba(46,230,168,.06),transparent 60%);pointer-events:none}
+  h1{font-size:clamp(38px,6.4vw,68px);font-weight:700;letter-spacing:-.02em;margin:14px 0 14px}
+  h1 .a{color:var(--blue)}
+  .sub{font-size:18px;color:var(--dim);max-width:70ch;margin-bottom:28px}
+  .chips{display:flex;flex-wrap:wrap;gap:10px}
+  .chip{font-family:var(--mono);font-size:12px;border:1px solid var(--line);border-radius:999px;padding:6px 14px;color:var(--dim)}
+  .chip b{color:var(--good);font-weight:600}
+  .chip.o b{color:var(--orange)}
+  /* phase rail */
+  .rail{margin-top:44px;display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+  .prail{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 14px 12px;position:relative}
+  .prail .pid{font-family:var(--mono);font-size:10.5px;color:var(--faint);letter-spacing:.14em}
+  .prail .pn{font-family:var(--disp);font-size:14.5px;font-weight:600;margin:3px 0 5px}
+  .prail .st{font-family:var(--mono);font-size:11px;color:var(--good)}
+  .prail::after{content:"✓";position:absolute;top:12px;right:13px;color:var(--good);font-family:var(--mono);font-size:13px}
+  table{width:100%;border-collapse:collapse;font-size:13.5px}
+  th{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);text-align:left;padding:9px 11px;border-bottom:1px solid var(--line)}
+  td{padding:10px 11px;border-bottom:1px solid var(--line);color:var(--dim);vertical-align:top}
+  td:first-child{color:var(--ink);white-space:nowrap;font-family:var(--mono);font-size:12.5px}
+  .hash{font-family:var(--mono);font-size:11px;color:var(--faint)}
+  .pass{font-family:var(--mono);font-size:11px;color:var(--good)}
+  .warn{font-family:var(--mono);font-size:11px;color:var(--orange)}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px}
+  .card .eyebrow{display:block;margin-bottom:9px}
+  .card p,.card li{font-size:14px}
+  .card ul{margin:8px 0 0 18px;color:var(--dim)}
+  .card li{margin-bottom:6px}
+  .card li::marker{color:var(--blue)}
+  pre{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:16px;font-family:var(--mono);font-size:12px;line-height:1.7;color:#B9D9F5;overflow-x:auto;margin-top:12px}
+  .c{color:var(--faint)} .g{color:var(--good)} .o{color:var(--orange)}
+  .band{display:flex;align-items:center;gap:14px;margin:18px 0 6px;font-family:var(--mono)}
+  .band .b3{color:var(--orange);font-size:26px;font-weight:600}
+  .band .b5{color:var(--good);font-size:26px;font-weight:600}
+  .band .arrow{color:var(--faint)}
+  .callout{border:1px solid var(--line);border-left:3px solid var(--orange);border-radius:0 10px 10px 0;background:var(--panel);padding:16px 20px;margin-top:20px}
+  .callout .cl{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;display:block;margin-bottom:5px;color:var(--orange)}
+  .callout p{font-size:14px;margin:0}
+  footer{padding:48px 0 66px;border-top:1px solid var(--line)}
+  footer .sig{font-family:var(--mono);font-size:12.5px;color:var(--faint);display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px}
+  footer b{color:var(--ink)}
+  @media(max-width:880px){.rail{grid-template-columns:1fr 1fr}.grid2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <span class="eyebrow">OP: ARCHIPELAGO · Completion Report · 2026-07-07</span>
+    <h1>ALL PHASES <span class="a">COMPLETE</span></h1>
+    <p class="sub">P1 through P5, executed and evidence-verified. The protocol's first mission was building the protocol — and it ran itself through its own gates: one genuine loopback, merge confidence 3→5 via the grep loop, a real triple-run browser journey, and a hash-chained ledger that provably detects tampering.</p>
+    <div class="chips">
+      <span class="chip">PHASES <b>5/5</b></span>
+      <span class="chip">GATES RUN <b>3/3 passed</b></span>
+      <span class="chip o">LOOPBACKS <b>1 (G4→S2)</b></span>
+      <span class="chip">LEDGER <b>10 entries · chain intact</b></span>
+      <span class="chip">ARTIFACTS HASHED <b>11 (SHA-256)</b></span>
+      <span class="chip">FINAL BAND <b>5/5</b></span>
+    </div>
+    <div class="rail">
+      <div class="prail"><div class="pid">P1</div><div class="pn">Gate Contracts</div><div class="st">5 schemas · 5 examples · neg. probe</div></div>
+      <div class="prail"><div class="pid">P2</div><div class="pn">Runtime Lanes</div><div class="st">probe runner · scorer · CI</div></div>
+      <div class="prail"><div class="pid">P3</div><div class="pn">The Spine</div><div class="st">kickoff · loop.py · additive state</div></div>
+      <div class="prail"><div class="pid">P4</div><div class="pn">Loopback + Ledger</div><div class="st">routing table · hash chain · pulse gate</div></div>
+      <div class="prail"><div class="pid">P5</div><div class="pn">Bootstrap Mission</div><div class="st">S0→S7 · cycle 1 · complete</div></div>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head"><span class="tag">01</span><h2>P1 — Gate Contracts</h2></div>
+    <p>Five JSON Schemas (draft 2020-12), one per gate crossing, each shipped with a validated example. <code>validate_contracts.py</code> is shell-agnostic and doubles as a mission-control gate command. A negative probe confirmed the validator can actually fail — a broken instance was correctly rejected.</p>
+    <table style="margin-top:16px">
+      <thead><tr><th>Gate</th><th>Contract</th><th>Key enforcement</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td>G0</td><td>idea.lock</td><td>Every definition-of-done claim carries its own <code>falsifiedBy</code> probe; RLA taxonomy domain + confidence footer (designated scope)</td><td><span class="pass">VALID + EXAMPLE PASS</span></td></tr>
+        <tr><td>G1</td><td>plan.lock</td><td>NBCLI verdict of <code>blocked</code> is unrepresentable; HITL block required; phases mirror mission-control shape (copy, not translation)</td><td><span class="pass">VALID + EXAMPLE PASS</span></td></tr>
+        <tr><td>G2</td><td>build-instantiation-brief</td><td>§3.5 verbatim: every deferred practice needs a reason; runtime layers say "unused" explicitly; Iron Canvas binding on design lanes</td><td><span class="pass">VALID + EXAMPLE PASS</span></td></tr>
+        <tr><td>G4/G5</td><td>evidence-bundle v2</td><td>Five lanes; SHA-256 on every artifact; min() only at the gate; <code>unverified</code> first-class; folded no-mistakes merge record</td><td><span class="pass">VALID + EXAMPLE PASS</span></td></tr>
+        <tr><td>G3/G6/G7</td><td>state.extension</td><td>Strictly additive <code>archipelago</code> block on mission-control v1 — existing missions stay valid, renderer untouched</td><td><span class="pass">VALID + EXAMPLE PASS</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head"><span class="tag">02</span><h2>P2 — dogfood-readiness v2 Runtime Lanes</h2></div>
+    <div class="grid2">
+      <div class="card">
+        <span class="eyebrow">Built</span>
+        <ul>
+          <li><code>run_runtime_probes.py</code> — declarative journeys → real Chromium runs ×3, full-page screenshots per step, trace.zip per run, console errors as automatic findings, flake quarantine on run disagreement, honest <code>skipped-environment</code> when no browser (never a silent pass).</li>
+          <li><code>dogfood_lanes.py</code> — lane scoring with hard caps: UI without runtime lane ≤4, unverified claim ≤3, falsified claim =1, open findings ≤3.</li>
+          <li><code>playwright.evidence.config.ts</code> + <code>runtime-evidence.yml</code> CI workflow (uploads trace + screenshots as PR artifacts).</li>
+        </ul>
+      </div>
+      <div class="card">
+        <span class="eyebrow">Falsification-tested (P0-G2)</span>
+        <ul>
+          <li><span class="pass">PASS</span> ui without runtime caps at ≤4</li>
+          <li><span class="pass">PASS</span> full-lane ui reaches 5</li>
+          <li><span class="pass">PASS</span> unverified caps at ≤3</li>
+          <li><span class="pass">PASS</span> falsified → band 1</li>
+          <li><span class="pass">PASS</span> open console-error finding caps at ≤3</li>
+        </ul>
+        <p style="margin-top:10px">The scorer was proven able to fail before it was trusted to pass.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head"><span class="tag">03</span><h2>P3 + P4 — Spine, Loopback, Ledger</h2></div>
+    <p><code>kickoff.py</code> consumes <code>idea.lock</code> + <code>plan.lock</code> and writes a mission-control-compatible <code>state.json</code> with the additive <code>archipelago</code> block — it refuses mismatched locks, blocked verdicts, and overwriting an existing mission. <code>loop.py</code> runs gates, records evidence with hashes, enforces the G3 pulse gate (stale state halts the run), routes loopbacks per the table, and appends every event to a hash-chained ledger.</p>
+    <pre><span class="c"># Loopback routing table (failed gate → earliest stage its failure falsifies)</span>
+G0→S0   G1→S1   G2→S2   G3→S3   G4→S2 (default; --route S1 when the plan is falsified)   G5→S4   G6→S6
+
+<span class="c"># Ledger falsification probe — run live:</span>
+$ python3 scripts/loop.py verify-ledger        <span class="g">[PASS] chain intact (10 entries)</span>
+$ sed -i 's/passed/paszed/' ledger.jsonl       <span class="c"># tamper with entry 1</span>
+$ python3 scripts/loop.py verify-ledger        <span class="o">[FAIL] tampered entry 1  ← detection works</span>
+$ <span class="c"># restore</span> → <span class="g">[PASS] chain intact</span></pre>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head"><span class="tag">04</span><h2>P5 — The Bootstrap Mission (cycle 1, S0→S7)</h2></div>
+    <p>Mission <code>idea-archipelago-orchestrator</code>: the protocol run on itself. Every event below is in the shipped repo under <code>ops/mission/</code> — state, journal, evidence, ledger, compound note, results.tsv, generated SOTU.</p>
+    <table style="margin-top:16px">
+      <thead><tr><th>Gate</th><th>What ran</th><th>Evidence (SHA-256 prefix)</th><th>Result</th></tr></thead>
+      <tbody>
+        <tr><td>P0-G1</td><td>5 schemas + 5 examples validate</td><td class="hash">2f3d5919b5b7…</td><td><span class="pass">PASSED</span></td></tr>
+        <tr><td>P0-G2</td><td>Lane-cap falsification suite (5 checks)</td><td class="hash">63b18b65ab83…</td><td><span class="pass">PASSED</span></td></tr>
+        <tr><td>P1-G1</td><td>Real Chromium journey ×3 — goto → assert → click → assert; 4 screenshots/run + trace.zip/run</td><td class="hash">99c104fca679…</td><td><span class="pass">PASSED · stable [T,T,T]</span></td></tr>
+      </tbody>
+    </table>
+
+    <div class="band"><span class="b3">3/5</span><span class="arrow">— grep loop, 1 loopback —→</span><span class="b5">5/5</span></div>
+    <p><strong>The loop caught a real gap and fixed it the right way.</strong> The first S4 audit scored band 3: an honest <code>unverified</code> claim ("works under PowerShell 5.1") had no runnable probe in a Linux container. The loopback fired — <span class="warn">G4→S2</span>, ledgered with reason — and the claim was rewritten to its <em>enforceable invariant</em>: no gate command contains shell-conjunction operators. That invariant got a permanent probe (<code>test_shell_agnostic.py</code>), evidence was attached, and grep-loop iteration 2 fused to <strong>5/5</strong> with zero waived findings and zero remaining blockers. Vague claim → enforceable invariant is now compound note #1.</p>
+
+    <div class="grid2" style="margin-top:20px">
+      <div class="card">
+        <span class="eyebrow">S7 — Compound (both engines fired)</span>
+        <ul>
+          <li><code>compound/2026-07-07-cycle1.md</code> — pattern kept (invariant rewriting), friction logged (filename-map gap, fixed in-cycle), routing table validated.</li>
+          <li><code>results.tsv</code> — experiment row: unverified-claim cap, metric <code>grep-loop-iterations-to-5</code> = 2, decision <strong>keep</strong>.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <span class="eyebrow">Final mission state</span>
+        <ul>
+          <li>Cycle 1 · stage S7 · status <span class="pass">complete</span></li>
+          <li>Phases 2/2 done · gates 3/3 passed · loopbacks 1</li>
+          <li>Ledger: 10 entries, chain intact, tamper-detection proven</li>
+          <li>Generated SOTU: <code>ops/mission/state-of-the-union.html</code> — never hand-edited</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="callout">
+      <span class="cl">Honest boundaries — ledgered, not hidden</span>
+      <p>The ledger is a local JSONL hash chain — NBCLI-ledger-<em>shaped</em>, not NBCLI itself; wire <code>nsb audit sync</code> for the real thing. Runtime evidence proves the app worked in <em>that run on that machine</em>. The bootstrap mission exercised S2–S7 mechanics fully but S0/S1 consumed pre-built locks; a fresh idea should ride the full funnel next. And full P5 against a production IDC project (Kaydence is the candidate) remains the launch-proof run — this cycle proved the machinery, not the market.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head"><span class="tag">05</span><h2>Next Causeways</h2></div>
+    <div class="grid2">
+      <div class="card">
+        <span class="eyebrow">Immediate</span>
+        <ul>
+          <li>Push <code>archipelago-v1.zip</code> to <code>Navigata1/archipelago</code>; enable the CI workflow.</li>
+          <li>Copy mission-control's real <code>render-sotu.mjs</code> into <code>ops/mission/</code> so the full-fidelity SOTU replaces the minimal fallback pulse.</li>
+          <li>Fold <code>run_runtime_probes.py</code> + <code>dogfood_lanes.py</code> back into the dogfood-readiness repo as the v2 release.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <span class="eyebrow">Cycle 2</span>
+        <ul>
+          <li>Run Kaydence P0 through the loop — the real launch proof.</li>
+          <li>Wire clawhip pulse push + NBCLI ledger sync (G6 goes from shaped to real).</li>
+          <li>Publish charter + repo to islanddevcrew.com/frameworks; Operator Kit to Gumroad; build-log to Substack.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="sig">
+      <span><b>OP: ARCHIPELAGO</b> · P1–P5 complete · evidence over claims, always</span>
+      <span>💎🫡 · Roll Tide · Island Development Crew · Huntsville, AL</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

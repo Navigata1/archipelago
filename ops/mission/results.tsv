@@ -1,0 +1,2 @@
+cycle	change	metric	baseline	result	decision
+1	G4 unverified-claim cap at band 3	grep-loop-iterations-to-5	n/a	2	keep

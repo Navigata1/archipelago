@@ -1,0 +1,24 @@
+# ARCHIPELAGO P2 — CI runtime evidence lane
+name: runtime-evidence
+on: [pull_request]
+jobs:
+  runtime-lanes:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Install Playwright
+        run: |
+          pip install playwright jsonschema
+          python -m playwright install chromium --with-deps
+      - name: Run runtime probes
+        run: python3 scripts/run_runtime_probes.py --journeys ops/probes/journeys.json --out ops/mission/evidence/runtime
+      - name: Validate gate artifacts
+        run: python3 scripts/validate_contracts.py
+      - name: Upload evidence (trace.zip, screenshots, journeys)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: runtime-evidence
+          path: ops/mission/evidence/runtime/

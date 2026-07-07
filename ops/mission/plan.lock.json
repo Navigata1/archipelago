@@ -1,0 +1,66 @@
+{
+  "schemaVersion": "1.0",
+  "ideaLock": "idea-archipelago-orchestrator",
+  "frozenAt": "2026-07-07T18:00:00Z",
+  "planDoc": "docs/ARCHIPELAGO-Plan-of-Attack-2026-07-07.html",
+  "verdict": {
+    "nbcli": "ready",
+    "nbcliReport": "ops/mission/evidence/G1-nsb-preview.txt",
+    "adversarialFindingsResolved": true
+  },
+  "phases": [
+    {
+      "id": "P0",
+      "title": "Gate contracts land in mission-control",
+      "goal": "Kickoff consumes idea.lock + plan.lock; state.json carries the archipelago block.",
+      "sessionsEstimate": "1-2",
+      "lane": "feature",
+      "gates": [
+        {
+          "id": "P0-G1",
+          "title": "All five schemas + examples validate (draft 2020-12)",
+          "command": "python3 scripts/validate_contracts.py"
+        },
+        {
+          "id": "P0-G2",
+          "title": "Lane scorer enforces UI band cap and unverified cap",
+          "command": "python3 scripts/test_lane_caps.py"
+        }
+      ],
+      "evidenceRequired": [
+        "static"
+      ]
+    },
+    {
+      "id": "P1",
+      "title": "dogfood-readiness v2 runtime lanes",
+      "goal": "Playwright journey/visual/recording lanes wired; UI claims cannot reach band 5 without runtime artifacts.",
+      "sessionsEstimate": "2-3",
+      "lane": "feature",
+      "gates": [
+        {
+          "id": "P1-G1",
+          "title": "Real Playwright journey x3: screenshots + trace.zip produced",
+          "command": "python3 scripts/run_runtime_probes.py --self-test --out ops/mission/evidence/runtime"
+        }
+      ],
+      "evidenceRequired": [
+        "static",
+        "runtime-journey",
+        "recording"
+      ]
+    }
+  ],
+  "budget": {
+    "costCapUsd": 150,
+    "wallClockCapHours": 20,
+    "notes": "Sabbath window excluded from scheduling Fri sunset - Sat sunset."
+  },
+  "hitl": {
+    "approvedBy": "jon-isaac",
+    "approvedAt": "2026-07-07T18:05:00Z",
+    "conditions": [
+      "No apply-decisions on BranchSweeper without per-repo approval"
+    ]
+  }
+}

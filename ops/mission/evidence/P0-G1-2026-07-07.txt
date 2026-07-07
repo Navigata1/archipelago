@@ -1,0 +1,10 @@
+$ python3 scripts/validate_contracts.py
+exit 0
+--- stdout ---
+[PASS] examples/build-instantiation-brief.json
+[PASS] examples/evidence-bundle.json
+[PASS] examples/idea.lock.json
+[PASS] examples/plan.lock.json
+[PASS] examples/state.extension.json
+
+--- stderr ---
