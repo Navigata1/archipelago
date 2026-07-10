@@ -12,8 +12,13 @@ jobs:
         run: |
           pip install playwright jsonschema
           python -m playwright install chromium --with-deps
-      - name: Run runtime probes
-        run: python3 scripts/run_runtime_probes.py --journeys ops/probes/journeys.json --out ops/mission/evidence/runtime
+      - name: Run runtime probes (self-test)
+        # archipelago is a protocol repo with no app to probe, so the runtime
+        # lane dogfoods itself: --self-test builds a self-contained probe target
+        # and drives it (goto -> assert -> click -> assert). The old
+        # --journeys ops/probes/journeys.json pointed at a file that was never
+        # committed, so this step always crashed with FileNotFoundError.
+        run: python3 scripts/run_runtime_probes.py --self-test --out ops/mission/evidence/runtime
       - name: Validate gate artifacts
         run: python3 scripts/validate_contracts.py
       - name: Upload evidence (trace.zip, screenshots, journeys)
