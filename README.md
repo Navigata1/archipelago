@@ -93,6 +93,22 @@ The G4→S2 loopback fired. Instead of waiving the claim, it was rewritten to it
 
 That's the protocol in one anecdote: it didn't catch a lie, it caught *vagueness* — and converted it into a machine-checkable invariant that now guards every future mission. Expect exactly this outcome shape when you run it: fewer confident claims, more claims you can hand to a stranger with a straight face.
 
+## Gate-Merge Fusion — the gate is the merge authority
+
+Evidence gates only pay off if they *replace* the human at the merge button. Otherwise every project drifts back to one person as the bottleneck — which is how an unmerged 152-commit backlog happens. The fusion closes that loop: **a PR merges itself when, and only when, the gate goes green.**
+
+`templates/gate-merge-fusion.yml` is the portable artifact — copy it into any repo's `.github/workflows/`. This repo runs its own copy (`.github/workflows/gates.yml`), so the protocol eats its own dog food. Two jobs:
+
+- **`verify`** — the gates (each can fail): your stack's checks (the one project-specific block), plus the universal archipelago pieces — contract validation, the band-cap dogfood scorer (passes only at band 5 when a mission produces an evidence bundle), and a secret scan that matches key *values*, not env-var names.
+- **`merge`** — squash-merges the PR the instant `verify` passes. No human click, and **no GitHub branch protection required** (that's a private-repo paid feature; the merge job is the authority on every plan tier, free).
+
+The merge is a *consequence of passing evidence a check could have failed on* — so "nothing crosses a gate on claims alone" holds, now including the merge itself. Work runs phase by phase, gate by gate, to completion, with no one in the merge loop.
+
+**Guardrails (stated, not hidden):**
+- **Self-modifying gate.** The gate runs the PR's own workflow, so a PR could weaken the gate then approve itself. Guarded: **any PR that edits `.github/workflows/**` is held for a human**, never auto-merged. The gate cannot rewrite its own rules and merge itself.
+- **Direct pushes.** A push straight to the default branch bypasses the gate. Rule: never push to the default branch; always via PR. Add branch protection if you're on a paid plan.
+- **Empty test trees.** If a project's test step tolerates "no tests," a PR with zero tests still passes that step — carrying real tests + an evidence bundle per phase is the builder's discipline, backed by the band-cap gate.
+
 ## Honest boundaries
 
 - The ledger is NBCLI-*shaped* local JSONL — tamper-evident, not a hosted notary.
