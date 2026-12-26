@@ -85,6 +85,21 @@ class Kickoff(unittest.TestCase):
         self.idea.write_text(json.dumps(idea))
         self.kickoff()
 
+    def test_same_timestamps_and_report_path_for_validator_and_kickoff(self):
+        for invalid in ("2026-02-31T12:00:00Z", "2026-02-28T12:00:00+01:60", "2026-02-28"):
+            self.data["frozenAt"] = invalid
+            self.plan.write_text(json.dumps(self.data))
+            self.assertNotEqual(self.invoke("validate_contracts.py", self.plan).returncode, 0)
+            self.kickoff()
+        self.data["frozenAt"] = "2026-02-28T12:00:00.1Z"
+        self.data["verdict"]["nbcliReport"] = " "
+        self.plan.write_text(json.dumps(self.data))
+        self.assertNotEqual(self.invoke("validate_contracts.py", self.plan).returncode, 0)
+        self.kickoff()
+        self.data["verdict"]["nbcliReport"] = self.report.name
+        self.kickoff(ok=True)
+        self.assertEqual(self.invoke("validate_contracts.py", self.plan).returncode, 0)
+
     def test_pinned_inputs_and_handoff(self):
         self.kickoff(verified=False)
         self.kickoff(ok=True, handoff=True)

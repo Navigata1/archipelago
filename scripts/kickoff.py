@@ -11,7 +11,6 @@ Usage:
 Refuses to overwrite an existing state.json (missions are durable; use loop.py to advance).
 """
 import argparse, hashlib, json, re, subprocess, sys, time
-from datetime import datetime
 from pathlib import Path
 
 from validate_contracts import check, parse_json, schema_for
@@ -111,11 +110,6 @@ def main():
     verdict = plan["verdict"]
     if not verdict["adversarialFindingsResolved"]:
         sys.exit("unresolved plan findings")
-    # Do not rely on optional date-time format checkers in the installed validator.
-    for stamp in (idea["frozenAt"], plan["frozenAt"], plan["hitl"]["approvedAt"]):
-        if not re.fullmatch(r"\d{4}-\d\d-\d\d[Tt]\d\d:\d\d:\d\d(?:\.\d+)?(?:[Zz]|[+-]\d\d:\d\d)", stamp):
-            sys.exit("lock and approval timestamps require a date, time and timezone")
-        datetime.fromisoformat(stamp.upper().replace("Z", "+00:00"))
     if "policyRevision" in verdict and not verified:
         sys.exit("pinned plan requires --verify-preview")
     evidence = verify_preview(root, args, verdict, inputs) if verified else None

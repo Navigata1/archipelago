@@ -18,7 +18,7 @@
       "additionalProperties": false,
       "properties": {
         "nbcli": { "enum": ["ready", "warning"], "$comment": "'blocked' cannot be frozen — the gate refuses." },
-        "nbcliReport": { "type": "string", "description": "Project-relative preview evidence. A pinned plan requires nsb preview --json output." },
+        "nbcliReport": { "type": "string", "minLength": 1, "pattern": "\\S", "description": "Project-relative preview evidence. A pinned plan requires nsb preview --json output." },
         "policyRevision": { "type": "string", "pattern": "^[a-f0-9]{64}$", "maxLength": 64, "description": "Pins the preview policy and requires --verify-preview at kickoff." },
         "adversarialFindingsResolved": { "type": "boolean", "description": "flagship-report's adversarial verification pass has no open serious findings." }
       }
