@@ -112,6 +112,31 @@ class Kickoff(unittest.TestCase):
         self.assertEqual(evidence["previewSha256"], hashlib.sha256(self.report.read_bytes() + b"\n").hexdigest())
         self.assertEqual(evidence["policyRevision"], REPORT["policyRevision"])
 
+    def test_blank_names_in_state(self):
+        self.kickoff(ok=True, handoff=True)
+        original = self.state.read_bytes()
+        for field in ("report", "handoff"):
+            with self.subTest(field=field):
+                state = json.loads(original)
+                state["archipelago"]["governance"]["kickoffEvidence"][field] = "  "
+                self.state.write_text(json.dumps(state))
+                self.assertNotEqual(self.invoke("validate_contracts.py", self.state).returncode, 0)
+
+    def test_blank_handoff_name_with_existing_content(self):
+        self.handoff = self.root / "  "
+        self.handoff.write_bytes(b"present")
+        self.kickoff(handoff=True)
+
+    def test_traversal_to_existing_executable(self):
+        (self.root / "sub").mkdir()
+        self.tool = self.root / "sub" / ".." / self.tool.name
+        self.kickoff()
+
+    @unittest.skipIf(sys.platform == "win32", "POSIX execute bits")
+    def test_non_executable_tool(self):
+        self.tool.chmod(0o600)
+        self.assertIn("--verify-preview", self.kickoff().stderr)
+
     def test_matching_warning(self):
         self.report.write_text(json.dumps(dict(REPORT, verdict="warning")))
         self.kickoff()  # plan still says ready

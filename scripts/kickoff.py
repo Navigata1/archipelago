@@ -10,7 +10,7 @@ Usage:
       --repo Navigata1/archipelago --repo-path . --out ops/mission/state.json
 Refuses to overwrite an existing state.json (missions are durable; use loop.py to advance).
 """
-import argparse, hashlib, json, re, subprocess, sys, time
+import argparse, hashlib, json, os, re, subprocess, sys, time
 from pathlib import Path
 
 from validate_contracts import check, parse_json, schema_for
@@ -53,15 +53,16 @@ def parse_preview(data):
 
 def verify_preview(root, args, verdict, inputs):
     tool = Path(args.verify_preview)
-    if not tool.is_absolute() or not tool.is_file():
+    if (not tool.is_absolute() or ".." in tool.parts or not tool.is_file()
+            or not os.access(tool, os.X_OK)):
         raise ValueError("--verify-preview requires an absolute path to a trusted nsb executable")
     if "policyRevision" not in verdict:
         raise ValueError("verified kickoff requires plan.verdict.policyRevision")
     report = verdict["nbcliReport"]
     for name in (report, args.handoff):
         if name is not None:
-            if Path(name).is_absolute():
-                raise ValueError("report and handoff must be project-relative")
+            if not name.strip() or Path(name).is_absolute():
+                raise ValueError("report and handoff must be nonblank and project-relative")
             if any(root / name == root / seen for seen in inputs):
                 raise ValueError("expected distinct locks, preview report and handoff")
             inputs[name] = snapshot(root, name)

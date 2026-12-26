@@ -22,7 +22,7 @@ A mission moves through eight stages:
 |-------|--------|
 | **S0 — Idea** | `idea.lock.json`: the goal stated as *falsifiable* definition-of-done claims, each with a `falsifiedBy` probe |
 | **S1 — Plan** | `plan.lock.json`: phases and gates, plus a readiness verdict; a blocked verdict stops kickoff cold |
-| **S2–S5 — Build loop** | code, evidence, and a living `state.json`. The loop records gate runs in the mission ledger |
+| **S2–S5 — Build loop** | code, evidence, and a living `state.json`; every gate crossing produces a schema-valid artifact and a ledger entry |
 | **S6 — Governance** | the honesty verdict: what was enforced, what was advisory, what was waived (with reason) |
 | **S7 — Compound** | a compound note (patterns kept, friction found) and a `results.tsv` experiment row — the protocol experiments on itself and keeps changes only when a metric moved |
 
@@ -30,7 +30,7 @@ Three mechanisms keep the stages honest:
 
 - **Gates (G0–G6).** Kickoff checks the locks and can verify a fresh NBCLI preview. Phase gates run commands and capture evidence files with SHA-256 digests. Human approval and the scope of that approval still need review.
 - **Loopback routing.** A failed gate doesn't just retry; it routes back to *the earliest stage whose output the failure falsifies* (`G4 → S2` when evidence falsifies the build, `--route S1` when it falsifies the plan). Loopbacks are recorded in state, not swept away.
-- **The ledger.** The loop appends entries to `ops/mission/ledger.jsonl`, each chained to the previous by hash. Verifying the chain checks entries against each other. Check the referenced files and their freshness separately. Kickoff records its evidence in mission state and leaves the ledger alone.
+- **The ledger.** The loop records mutations in the hash-chained `ops/mission/ledger.jsonl`. Kickoff stores its preview evidence in the new state file, outside that chain. Recheck the referenced files on resume.
 
 And one scoring rule that does most of the work: **band caps**. Dogfood audits score 0–5, but a UI claim with no runtime evidence caps at band 4, an unverified claim caps the whole audit at band 3, and a falsified claim drops it to 1. You cannot talk your way to a 5; you can only evidence your way there.
 
@@ -68,7 +68,7 @@ Use a trusted NBCLI build that supports `preview --json`. From the project root,
 {"schemaVersion":1,"verdict":"ready","policyRevision":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"}
 ```
 
-Before approval, put the actual verdict in `plan.lock.json` under `verdict.nbcli`, the file path in `verdict.nbcliReport`, and the 64 lowercase hexadecimal digits in `verdict.policyRevision`. A pinned plan requires the following check. Supply the trusted executable yourself. The optional handoff is an existing project-relative evidence file, such as a short TruthStar review.
+Before approval, put the actual verdict in `plan.lock.json` under `verdict.nbcli`, the file path in `verdict.nbcliReport`, and the 64 lowercase hexadecimal digits in `verdict.policyRevision`. A pinned plan requires the following check. Supply the trusted executable yourself using an absolute path without `..` segments. The optional handoff is an existing project-relative evidence file, such as a short TruthStar review.
 
 ```sh
 python3 scripts/kickoff.py --idea ops/mission/idea.lock.json \
@@ -89,7 +89,7 @@ python3 scripts/loop.py status                 # where am I, is the chain intact
 python3 scripts/loop.py run-gates P0           # run every pending gate in a phase
 python3 scripts/loop.py fail P1-G1 --reason "…" [--route S1]   # honest failure + loopback
 python3 scripts/loop.py advance S6             # pulse gate G3 halts if state is stale
-python3 scripts/loop.py close-phase P0         # checks passed status. Verify freshness separately
+python3 scripts/loop.py close-phase P0         # only when all gates passed *and fresh*
 ```
 
 **5. Compound (S7).** Close the cycle with a compound note and a `results.tsv` row. A change to the protocol itself is kept only if a measured metric improved.

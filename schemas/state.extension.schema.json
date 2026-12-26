@@ -55,10 +55,10 @@
                 "policyRevision": { "$ref": "#/$defs/sha256" },
                 "ideaSha256": { "$ref": "#/$defs/sha256" },
                 "planSha256": { "$ref": "#/$defs/sha256" },
-                "report": { "type": "string", "minLength": 1 },
+                "report": { "type": "string", "minLength": 1, "pattern": "\\S" },
                 "reportSha256": { "$ref": "#/$defs/sha256" },
                 "previewSha256": { "$ref": "#/$defs/sha256" },
-                "handoff": { "type": "string", "minLength": 1 },
+                "handoff": { "type": "string", "minLength": 1, "pattern": "\\S" },
                 "handoffSha256": { "$ref": "#/$defs/sha256" }
               }
             },
