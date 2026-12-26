@@ -4,6 +4,9 @@
   "title": "ARCHIPELAGO — mission-control state.json extension (v1 -> v1+arch)",
   "$comment": "STRICTLY ADDITIVE to mission-control's ops/mission/state.json v1 (references/state-schema.md). Everything mission-control and render_sotu.mjs already read is untouched; ARCHIPELAGO adds ONE optional top-level block: 'archipelago'. A v1 file with no block is a valid mission that simply isn't loop-managed. This schema validates only the extension block.",
   "type": "object",
+  "$defs": {
+    "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$", "maxLength": 64 }
+  },
   "properties": {
     "archipelago": {
       "type": "object",
@@ -43,6 +46,22 @@
           "$comment": "S6. Honesty rule inherited from NBCLI: enforced vs advisory is stated, never implied.",
           "properties": {
             "ledgerRunId": { "type": "string", "description": "NBCLI tamper-evident run ledger id. A merged change with no ledger entry is a governance incident." },
+            "kickoffEvidence": {
+              "type": "object", "additionalProperties": false,
+              "required": ["verdict", "policyRevision", "ideaSha256", "planSha256", "report", "reportSha256", "previewSha256"],
+              "dependentRequired": { "handoff": ["handoffSha256"], "handoffSha256": ["handoff"] },
+              "properties": {
+                "verdict": { "enum": ["ready", "warning"] },
+                "policyRevision": { "$ref": "#/$defs/sha256" },
+                "ideaSha256": { "$ref": "#/$defs/sha256" },
+                "planSha256": { "$ref": "#/$defs/sha256" },
+                "report": { "type": "string", "minLength": 1 },
+                "reportSha256": { "$ref": "#/$defs/sha256" },
+                "previewSha256": { "$ref": "#/$defs/sha256" },
+                "handoff": { "type": "string", "minLength": 1 },
+                "handoffSha256": { "$ref": "#/$defs/sha256" }
+              }
+            },
             "budgetSpentUsd": { "type": "number" },
             "branchSweeps": { "type": "array", "items": { "type": "string" }, "description": "Paths to clawsweeper decision files applied this cycle (HITL rule intact)." }
           }

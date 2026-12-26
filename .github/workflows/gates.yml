@@ -38,6 +38,9 @@ jobs:
       - name: Validate contracts (all examples)
         run: python3 scripts/validate_contracts.py
 
+      - name: Verify kickoff contracts and preview evidence
+        run: python3 scripts/test_kickoff.py
+
       - name: Scorer falsification suite (band caps must be able to fail)
         run: python3 scripts/test_lane_caps.py
 
