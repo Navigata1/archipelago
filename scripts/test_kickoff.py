@@ -57,6 +57,51 @@ class Kickoff(unittest.TestCase):
             self.assertFalse(self.journal.exists())
         return result
 
+    def test_recheck_single_gate_after_input_changes(self):
+        phase = self.data["phases"][0]
+        phase["gates"] = [
+            {"id": "G1", "title": "Receipt", "command": "python3 verify.py"},
+            {"id": "G2", "title": "Independent", "command": "python3 count.py"},
+        ]
+        self.data["phases"] = [phase]
+        self.kickoff(ok=True)
+        (self.root / "verify.py").write_text(
+            "from pathlib import Path\nprint(Path('receipt').read_text())\n"
+            "raise SystemExit(Path('receipt').read_text() != 'pass')\n")
+        (self.root / "count.py").write_text(
+            "with open('runs','a') as f: f.write('x')\n")
+
+        def run(*args, ok=True):
+            result = subprocess.run([sys.executable, HERE / "loop.py", *args],
+                                    cwd=self.root, text=True, capture_output=True)
+            self.assertEqual(result.returncode, 0 if ok else 1, result.stderr)
+            return json.loads(self.state.read_bytes())["phases"][0]["gates"]
+
+        receipt = self.root / "receipt"
+        receipt.write_text("pass")
+        normal = ("run-gates", phase["id"])
+        repeat = (*normal, "--recheck", "G1")
+        run(*repeat, ok=False)
+        original = run(*normal)
+        original_bytes = (self.root / original[0]["evidence"]).read_bytes()
+        receipt.write_text("stale")
+        self.assertEqual(run(*normal), original)  # pending-only mode still skips passes
+        self.assertEqual(run(*normal, "--recheck", "unknown", ok=False), original)
+        failed = run(*repeat, ok=False)
+        self.assertEqual(failed[0]["status"], "failed")
+        self.assertEqual(failed[1], original[1])
+        run("close-phase", phase["id"], ok=False)
+        receipt.write_text("pass")
+        recovered = run(*repeat)
+        self.assertEqual(recovered[0]["status"], "passed")
+        self.assertEqual(len({g[0]["evidence"] for g in (original, failed, recovered)}), 3)
+        self.assertIn(b"stale", (self.root / failed[0]["evidence"]).read_bytes())
+        self.assertEqual((self.root / original[0]["evidence"]).read_bytes(), original_bytes)
+        self.assertEqual((self.root / "runs").read_text(), "x")
+        run("verify-ledger")
+        run("close-phase", phase["id"])
+        run(*repeat, ok=False)
+
     def test_legacy_examples(self):
         self.data = json.loads(self.plan.read_bytes())
         self.kickoff(verified=False, handoff=True)

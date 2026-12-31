@@ -92,6 +92,20 @@ python3 scripts/loop.py advance S6             # pulse gate G3 halts if state is
 python3 scripts/loop.py close-phase P0         # only when all gates passed *and fresh*
 ```
 
+**Recheck changed evidence before closing a phase.** Normal `run-gates`
+skips passed gates. For example, suppose a project has a trusted read-only
+receipt check named `G1` in active phase `P0`. After its inputs change, run
+`python3 scripts/loop.py run-gates P0 --recheck G1`. This deliberately runs
+the recorded command again. Use it only for a command you have reviewed
+and are authorized to repeat. Keep a single executor per mission.
+
+The selected result returns to pending before execution. A failed check
+holds phase closure. Inspect the fresh output and exit status before acting.
+Recheck returns the selected gate’s status only. Independent gates keep
+their results. Same-day retries retain earlier evidence. If interrupted
+with the gate pending, resume with the ordinary pending-gate command.
+No automatic file watching or release approval is implied.
+
 **5. Compound (S7).** Close the cycle with a compound note and a `results.tsv` row. A change to the protocol itself is kept only if a measured metric improved.
 
 ### What a finished mission looks like

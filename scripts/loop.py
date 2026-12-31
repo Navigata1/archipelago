@@ -17,7 +17,7 @@ Usage:
   python3 scripts/loop.py close-phase <phaseId>        # all gates passed + fresh -> done
 All mutations: update state.json -> append ledger -> regenerate pulse (SOTU hook).
 """
-import argparse, hashlib, json, subprocess, sys, time
+import argparse, hashlib, json, subprocess, sys, time, uuid
 from pathlib import Path
 
 STATE = Path("ops/mission/state.json")
@@ -107,17 +107,37 @@ def cmd_status(_):
 
 def cmd_run_gates(args):
     s = load()
-    phase = next(p for p in s["phases"] if p["id"] == args.phase)
+    matches = [p for p in s["phases"] if p["id"] == args.phase]
+    if len(matches) != 1:
+        sys.exit("expected exactly one phase")
+    phase = matches[0]
+    gates = phase["gates"]
+    if args.recheck is not None:
+        if phase["status"] != "in_progress" or s["resume"]["activePhase"] != args.phase:
+            sys.exit("recheck requires the active phase in progress")
+        gates = [g for g in gates if g["id"] == args.recheck]
+        if len(gates) != 1 or gates[0]["status"] not in ("passed", "failed"):
+            sys.exit("expected one previously run gate in the active phase")
+        # Invalidate the old pass before invoking the command, including on interruption.
+        gate = gates[0]
+        previous = gate["evidence"]
+        gate.update(status="pending", evidence=None, lastRun=None)
+        pulse(s)
+        ledger_append({"event": "gate-recheck", "phase": args.phase,
+                       "gate": gate["id"], "previousEvidence": previous})
     if phase["status"] == "pending":
         phase["status"] = "in_progress"
     evdir = Path("ops/mission/evidence"); evdir.mkdir(parents=True, exist_ok=True)
     all_pass = True
-    for g in phase["gates"]:
+    for g in gates:
         if g["status"] == "passed":
             continue
         print(f"gate {g['id']}: {g['command']}")
         r = subprocess.run(g["command"], shell=True, capture_output=True, text=True)
         evp = evdir / f"{g['id']}-{now()[:10]}.txt"
+        # Retain evidence across same-day retries and interrupted rechecks.
+        if evp.exists() or evp.is_symlink():
+            evp = evp.with_name(f"{evp.stem}-{uuid.uuid4().hex}.txt")
         evp.write_text(f"$ {g['command']}\nexit {r.returncode}\n--- stdout ---\n{r.stdout}\n--- stderr ---\n{r.stderr}")
         g["evidence"] = str(evp); g["lastRun"] = now()
         g["status"] = "passed" if r.returncode == 0 else "failed"
@@ -181,6 +201,7 @@ def main():
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("status")
     r = sub.add_parser("run-gates"); r.add_argument("phase")
+    r.add_argument("--recheck", metavar="GATE", help="rerun only this completed gate in the active phase")
     f = sub.add_parser("fail"); f.add_argument("gate"); f.add_argument("--reason", required=True); f.add_argument("--route")
     a = sub.add_parser("advance"); a.add_argument("stage", choices=STAGES)
     c = sub.add_parser("close-phase"); c.add_argument("phase")
